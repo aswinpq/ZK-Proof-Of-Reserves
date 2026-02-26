@@ -1,0 +1,51 @@
+{
+  "name": "proofofreserves",
+  "version": "1.0.0",
+  "description": "Zero-Knowledge Proof-of-Reserves system for crypto exchanges using Circom + snarkjs + Solidity",
+  "main": "dist/lib/merkle-sum-tree.js",
+  "bin": {
+    "verify-reserves": "./cli/verify.ts"
+  },
+  "scripts": {
+    "compile:circuit": "circom circuits/proof_of_reserves.circom --r1cs --wasm --sym -o build -l node_modules",
+    "setup": "npx ts-node scripts/setup.ts",
+    "generate:data": "npx ts-node scripts/generate-sample-data.ts",
+    "generate:snapshot": "npx ts-node scripts/generate-snapshot.ts",
+    "compile:contracts": "npx hardhat compile",
+    "test": "npx hardhat test",
+    "test:tree": "npx hardhat test test/merkle-tree.test.ts",
+    "test:e2e": "npx hardhat test test/e2e.test.ts",
+    "verify": "npx ts-node cli/verify.ts",
+    "build": "tsc"
+  },
+  "keywords": [
+    "zk",
+    "proof-of-reserves",
+    "snarkjs",
+    "circom",
+    "merkle-tree",
+    "groth16"
+  ],
+  "author": "Hi",
+  "license": "MIT",
+  "dependencies": {
+    "@faker-js/faker": "^10.3.0",
+    "circomlib": "^2.0.5",
+    "commander": "^14.0.3",
+    "csv-parse": "^6.1.0",
+    "dotenv": "^17.3.1",
+    "ethers": "^6.0.0",
+    "poseidon-lite": "^0.3.0",
+    "snarkjs": "^0.7.6"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^25.3.0",
+    "chai": "^4.5.0",
+    "hardhat": "^2.22.0",
+    "mocha": "^11.7.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

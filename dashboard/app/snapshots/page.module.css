@@ -1,0 +1,52 @@
+.layout {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.detailPanel {
+    flex: 1;
+    min-width: 280px;
+    position: sticky;
+    top: 32px;
+}
+
+.detailGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.detailItem {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.detailLabel {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+}
+
+.detailHash {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 0.75rem;
+    background: var(--bg-secondary);
+    padding: 4px 8px;
+    border-radius: 4px;
+    color: var(--accent-primary);
+    word-break: break-all;
+}
+
+@media (max-width: 900px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .detailPanel {
+        position: static;
+    }
+}
